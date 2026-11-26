@@ -3,360 +3,646 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MAXN BATTLE | Next-Gen Gaming</title>
-    
-    <!-- Fonts & Icons -->
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-
+    <title>Esports Admin Panel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        :root {
-            --primary: #00aaff;
-            --secondary: #bd00ff;
-            --success: #00ff88;
-            --accent-pink: #ff00c8;
-            --bg: #030303;
-            --card-bg: rgba(255, 255, 255, 0.04);
-            --elastic: cubic-bezier(0.34, 1.56, 0.64, 1);
+        /* THEME */
+        :root { 
+            --bg: #f3f4f6; 
+            --card: #ffffff; 
+            --p: #6366f1; 
+            --text: #1f2937; 
+            --text-light: #6b7280;
+            --border: #e5e7eb; 
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
         }
-
-        * { 
-            margin: 0; padding: 0; box-sizing: border-box; 
-            -webkit-tap-highlight-color: transparent;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-        }
-
-        body {
-            background-color: var(--bg);
-            color: #fff;
-            overflow-x: hidden;
-            background-image: url('https://i.ibb.co/vC0nngD1/file-00000000b8c082079d497a23143078f7.png');
-            background-size: cover;
-            background-attachment: fixed;
-            background-position: center;
-        }
-
-        .overlay {
-            background: linear-gradient(180deg, rgba(3, 3, 3, 0.9) 0%, rgba(3, 3, 3, 0.98) 100%);
-            min-height: 100vh;
-        }
-
-        /* --- White Shimmer Sweep Effect --- */
-        .shimmer-btn {
-            position: relative;
-            overflow: hidden;
-        }
-        .shimmer-btn::before {
-            content: '';
-            position: absolute;
-            top: 0; left: -150%; width: 50%; height: 100%;
-            background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.4), transparent);
-            transform: skewX(-25deg);
-            animation: shimmerEffect 3s infinite;
-        }
-        @keyframes shimmerEffect {
-            0% { left: -150%; }
-            30% { left: 150%; }
-            100% { left: 150%; }
-        }
-
-        /* --- Header Logo --- */
-        .logo-wrap { padding: 50px 0 20px; display: flex; justify-content: center; }
-        .logo-main {
-            width: 90px; height: 90px; border-radius: 50%;
-            border: 3px solid var(--primary);
-            transition: 0.5s var(--elastic);
-            cursor: pointer;
-            box-shadow: 0 10px 30px rgba(0, 170, 255, 0.2);
-        }
-        .logo-main:hover { transform: translateY(-15px) scale(1.1); box-shadow: 0 30px 60px rgba(0, 170, 255, 0.5); }
-
-        /* --- Hero Section --- */
-        .hero { padding: 20px; text-align: center; }
-        .hero h1 {
-            font-weight: 800; font-size: clamp(2.2rem, 8vw, 3rem);
-            background: linear-gradient(to right, #fff, var(--primary));
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-        }
-
-        /* --- Portrait Phone --- */
-        .phone-case {
-            width: 250px; height: 520px; margin: 40px auto;
-            background: #000; border: 10px solid #1a1a1a; border-radius: 40px;
-            overflow: hidden; transition: 0.6s var(--elastic);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.8);
-        }
-        .phone-case:hover { transform: translateY(-20px) rotateX(5deg); box-shadow: 0 40px 80px rgba(0, 170, 255, 0.2); }
-        .slider-wrap { display: flex; height: 100%; transition: 1s cubic-bezier(0.8, 0, 0.2, 1); }
-        .slider-wrap img { width: 100%; height: 100%; object-fit: cover; }
-
-        /* --- Buttons --- */
-        .btn-box { display: flex; flex-direction: column; gap: 15px; align-items: center; padding: 0 25px; }
-        .btn-premium {
-            width: 100%; max-width: 340px; padding: 18px; border-radius: 18px;
-            text-decoration: none; font-weight: 700; text-transform: uppercase;
-            letter-spacing: 1px; display: flex; align-items: center; justify-content: center;
-            gap: 12px; transition: 0.4s var(--elastic); border: none;
-        }
-        .btn-premium:hover { transform: translateY(-12px); box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
-        .btn-dl { background: linear-gradient(45deg, var(--primary), #0051ff); color: #fff; box-shadow: 0 10px 20px rgba(0, 170, 255, 0.3); }
-        .btn-site { background: rgba(255,255,255,0.05); color: #fff; border: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(10px); }
         
-        /* --- Dynamic Developer Button --- */
-        .btn-dev {
-            background: transparent;
-            border: 2px solid var(--primary);
-            color: var(--primary);
-            transition: all 0.5s ease;
-        }
-        .btn-dev.alt-style {
-            border-color: var(--accent-pink);
-            color: var(--accent-pink);
-            box-shadow: 0 0 20px rgba(255, 0, 200, 0.2);
-        }
+        * { margin:0; padding:0; box-sizing:border-box; font-family:'Outfit',sans-serif; }
+        body { background:var(--bg); color:var(--text); }
+        .hidden { display:none !important; }
+        
+        /* UI Components */
+        .btn { padding:12px 16px; border-radius:8px; border:none; cursor:pointer; color:white; font-size:14px; font-weight: 600; transition:0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+        .btn:active { transform: scale(0.98); }
+        .btn-p { background:var(--p); box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3); }
+        .btn-d { background:#ef4444; }
+        .btn-s { background:#10b981; }
+        .btn-o { background:transparent; border:1px solid var(--border); color:var(--text); }
+        
+        /* Layout */
+        .top-bar { position:fixed; top:0; left:0; width:100%; height:64px; background:var(--card); border-bottom:1px solid var(--border); display:flex; align-items:center; padding:0 24px; z-index:99; justify-content:space-between; box-shadow: var(--shadow); }
+        
+        .sidebar { position:fixed; top:64px; left:0; width:260px; height:100%; background:var(--card); border-right:1px solid var(--border); transform:translateX(-100%); transition: transform 0.3s; z-index:98; }
+        .sidebar.show { transform:translateX(0); }
+        
+        .overlay { position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:90; display:none; backdrop-filter:blur(2px); }
+        .overlay.show { display:block; }
+        
+        .menu-item { padding:16px 24px; border-bottom:1px solid var(--border); cursor:pointer; display:flex; gap:12px; align-items:center; color:var(--text-light); transition:0.2s; font-weight: 500; }
+        .menu-item:hover, .menu-item.active { background: #f9fafb; color: var(--p); border-left: 4px solid var(--p); }
+        .menu-item i { width: 24px; text-align: center; }
+        
+        .content { margin-top:64px; padding:24px; max-width: 1200px; margin-left: auto; margin-right: auto; }
+        
+        /* Cards */
+        .dash-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:20px; }
+        .dash-card { background:var(--card); padding:24px; border-radius:12px; border:1px solid var(--border); text-align:center; box-shadow: var(--shadow); }
+        .dash-card h2 { font-size: 32px; margin-bottom: 5px; color: var(--text); }
 
-        /* --- Bento Stats --- */
-        .stats-bento { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; padding: 50px 20px; }
-        .stat-card {
-            background: var(--card-bg); border: 1px solid rgba(255,255,255,0.05);
-            padding: 30px 15px; border-radius: 24px; transition: 0.5s var(--elastic);
-            text-align: left; backdrop-filter: blur(10px); cursor: pointer;
-        }
-        .stat-card:hover { transform: translateY(-15px); background: rgba(255, 255, 255, 0.08); }
-        .stat-card h2 { font-size: 2rem; font-weight: 800; margin-bottom: 5px; transition: 0.3s; }
-        .stat-dl:hover h2 { color: var(--primary); }
-        .stat-user:hover h2 { color: var(--secondary); }
-        .stat-likes:hover h2 { color: var(--success); }
+        .card { background:var(--card); padding:24px; border-radius:16px; border:1px solid var(--border); margin-bottom:20px; box-shadow: var(--shadow); }
+        .card h4 { margin-bottom: 15px; font-size: 18px; color: var(--text); font-weight: 700; }
+        
+        /* Inputs */
+        .inp, select, textarea { width:100%; padding:14px; background:#f9fafb; border:1px solid var(--border); color:var(--text); margin-bottom:15px; border-radius:10px; outline:none; font-size:14px; }
+        .inp:focus { border-color: var(--p); background: #fff; }
+        
+        .list-item { background:var(--card); padding:20px; border-radius:12px; border:1px solid var(--border); margin-bottom:12px; }
+        .li-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+        
+        /* Modals */
+        .modal { position:fixed; inset:0; background:#fff; z-index:200; transform:translateX(100%); transition: transform 0.3s; padding:24px; overflow-y:auto; display:flex; flex-direction:column; }
+        .modal.show { transform:translateX(0); }
+        .m-head { display:flex; justify-content:space-between; align-items:center; font-size:20px; font-weight:700; margin-bottom:24px; padding-bottom:15px; border-bottom:1px solid var(--border); }
+        .res-row { display: grid; grid-template-columns: 0.5fr 2fr 1fr 1fr; gap: 10px; align-items: center; padding: 10px; border-bottom: 1px solid var(--border); }
 
-        /* --- Core Features --- */
-        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 15px; padding: 0 20px 60px; }
-        .feat-card {
-            background: var(--card-bg); border: 1px solid rgba(255,255,255,0.03);
-            padding: 25px 15px; border-radius: 22px; transition: 0.4s var(--elastic);
-            text-align: center; cursor: pointer;
-        }
-        .feat-card:hover { transform: translateY(-12px); border-color: var(--primary); box-shadow: 0 20px 40px rgba(0, 170, 255, 0.15); }
-        .feat-card i { font-size: 2rem; color: var(--primary); margin-bottom: 12px; display: inline-block; }
-        .feat-card h4 { font-size: 0.85rem; font-weight: 700; color: #fff; }
-
-        /* --- Modal Popup --- */
-        #featureModal {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.9); display: none; align-items: center;
-            justify-content: center; z-index: 9999; padding: 20px; backdrop-filter: blur(10px);
-        }
-        .modal-content {
-            background: #111; border: 2px solid var(--primary); padding: 30px;
-            border-radius: 25px; max-width: 400px; text-align: center;
-            animation: modalIn 0.4s var(--elastic);
-        }
-        @keyframes modalIn { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-        .modal-content h3 { color: var(--primary); margin-bottom: 15px; font-weight: 800; }
-        .modal-content p { color: #ccc; font-size: 0.95rem; line-height: 1.6; }
-        .close-btn { margin-top: 20px; padding: 10px 25px; background: var(--primary); color: #000; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; }
-
-        /* --- Motivational Footer --- */
-        footer { padding: 60px 20px; text-align: center; border-top: 1px solid rgba(255,255,255,0.05); background: rgba(0,0,0,0.4); }
-        .motivation-text {
-            font-size: 1.2rem;
-            font-weight: 800;
-            color: var(--success);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 20px;
-            display: block;
-            text-shadow: 0 0 15px rgba(0, 255, 136, 0.3);
-            animation: pulseText 2s infinite ease-in-out;
-        }
-        @keyframes pulseText {
-            0%, 100% { transform: scale(1); opacity: 0.8; }
-            50% { transform: scale(1.05); opacity: 1; }
-        }
-        .footer-copy { color: #444; font-size: 0.75rem; font-weight: 700; margin-top: 20px; display: block; }
-
-        .reveal { opacity: 0; transform: translateY(30px); transition: 1s cubic-bezier(0.2, 0.8, 0.2, 1); }
-        .reveal.active { opacity: 1; transform: translateY(0); }
-
+        #loader { position:fixed; inset:0; background:var(--bg); z-index:9999; display:flex; justify-content:center; align-items:center; }
+        .spinner { width:40px; height:40px; border:4px solid var(--border); border-top:4px solid var(--p); border-radius:50%; animation:spin 1s linear infinite; }
+        @keyframes spin { to { transform:rotate(360deg); } }
     </style>
 </head>
 <body>
 
-    <div class="overlay">
-        <!-- Logo -->
-        <header class="logo-wrap reveal active">
-            <img src="https://i.ibb.co/vC0nngD1/file-00000000b8c082079d497a23143078f7.png" alt="Logo" class="logo-main">
-        </header>
+    <div id="loader"><div class="spinner"></div></div>
 
-        <main>
-            <section class="hero reveal active">
-                <h1>MAXN BATTLE</h1>
-                <p style="color: #666; font-weight: 500;">Start Your Battle Today.</p>
-
-                <!-- Phone -->
-                <div class="phone-case reveal" id="phoneMockup">
-                    <div class="slider-wrap" id="slider">
-                        <img src="https://i.ibb.co/cKjyXm40/Screenshot-2026-10-18-15-19-07-354-com-maxn-battle.jpg">
-                        <img src="https://i.ibb.co/PZYFBd30/13631.jpg">
-                        <img src="https://i.ibb.co/FqqjG1hS/Screenshot-2026-10-18-15-19-29-706-com-maxn-battle.jpg">
-                        <img src="https://i.ibb.co/Txhjy64L/Screenshot-2026-10-18-15-19-35-214-com-maxn-battle.jpg">
-                    </div>
-                </div>
-
-                <!-- Buttons with Shimmer -->
-                <div class="btn-box">
-                    <a href="https://github.com/Navratri1/Maxn-now/releases/download/untagged-4d6d399bc4f476223145/MAXN.BATTLE.apk" class="btn-premium btn-dl shimmer-btn">
-                        <i class="bi bi-cloud-arrow-down-fill"></i> Download APK
-                    </a>
-                    <a href="https://www.youtube.com/@Maxn_battle" class="btn-premium btn-site shimmer-btn">
-                        <i class="bi bi-globe2"></i> Official Website
-                    </a>
-                    <!-- Dynamic Developer Button -->
-                    <a href="https://whatsapp.com/channel/0029Vb8U34dChq6VTHyJBa13" class="btn-premium btn-dev shimmer-btn" id="dynamicDevBtn">
-                        <i class="bi bi-telegram"></i> <span>Contact Developer</span>
-                    </a>
-                </div>
-            </section>
-
-            <!-- Bento Stats -->
-            <div class="stats-bento">
-                <div class="stat-card stat-dl reveal" style="grid-column: span 2;">
-                    <i class="bi bi-download" style="color: var(--primary);"></i>
-                    <h2 class="counter" data-target="5858">0</h2>
-                    <p>Total Community Downloads</p>
-                </div>
-                <div class="stat-card stat-user reveal">
-                    <i class="bi bi-people" style="color: var(--secondary);"></i>
-                    <h2 class="counter" data-target="5213">0</h2>
-                    <p>Active Players</p>
-                </div>
-                <div class="stat-card stat-likes reveal">
-                    <i class="bi bi-heart" style="color: var(--success);"></i>
-                    <h2 class="counter" data-target="5565">0</h2>
-                    <p>Trust Likes</p>
-                </div>
-            </div>
-
-            <!-- Features -->
-            <section class="reveal">
-                <h3 style="margin: 0 25px 25px; color: var(--primary); letter-spacing: 1px; font-weight: 800;">CORE FEATURES</h3>
-                <div class="features-grid">
-                    <div class="feat-card" onclick="showDetail('Anti-Cheat', 'Advanced military-grade shield to block all types of hacks and ensures 100% fair play.')">
-                        <i class="bi bi-shield-check"></i>
-                        <h4>ANTI-CHEAT</h4>
-                    </div>
-                    <div class="feat-card" onclick="showDetail('Fast Payout', 'Withdraw your tournament winnings instantly to your UPI. 5-minute processing time.')">
-                        <i class="bi bi-lightning-charge"></i>
-                        <h4>FAST PAYOUT</h4>
-                    </div>
-                    <div class="feat-card" onclick="showDetail('24/7 Support', 'Dedicated support team ready to help you on Telegram and App chat at any time.')">
-                        <i class="bi bi-headset"></i>
-                        <h4>24/7 SUPPORT</h4>
-                    </div>
-                    <div class="feat-card" onclick="showDetail('Refer & Earn', 'Invite your squad and earn real cash rewards for every friend who joins the arena!')">
-                        <i class="bi bi-gift"></i>
-                        <h4>REFER & EARN</h4>
-                    </div>
-                    <div class="feat-card" onclick="showDetail('Leaderboard', 'Rise through the ranks and prove you are the king of the arena. Live tracking available.')">
-                        <i class="bi bi-trophy"></i>
-                        <h4>LEADERBOARD</h4>
-                    </div>
-                    <div class="feat-card" onclick="showDetail('Free Entry', 'Daily practice matches with zero entry fee. Show your skills for free!')">
-                        <i class="bi bi-controller"></i>
-                        <h4>FREE ENTRY</h4>
-                    </div>
-                </div>
-            </section>
-        </main>
-
-        <!-- Feature Details Popup -->
-        <div id="featureModal">
-            <div class="modal-content">
-                <h3 id="modalTitle">Feature Name</h3>
-                <p id="modalDesc">Explanation goes here...</p>
-                <button class="close-btn" onclick="closeDetail()">CLOSE</button>
-            </div>
+    <!-- FIRST TIME SETUP SCREEN -->
+    <div id="setup-screen" style="height:100vh; display:flex; justify-content:center; align-items:center;" class="hidden">
+        <div class="card" style="width:90%; max-width:400px; padding:30px; border-top: 4px solid var(--p);">
+            <h2 style="text-align:center; margin-bottom:10px; color:var(--p);">System Setup</h2>
+            <form onsubmit="createAdmin(event)">
+                <input id="s-email" type="email" class="inp" placeholder="Admin Email" required>
+                <input id="s-pass" type="password" class="inp" placeholder="Set Password (Min 6 chars)" required>
+                <button class="btn btn-p" style="width:100%;">Create Permanent Admin</button>
+            </form>
         </div>
-
-        <footer>
-            <span class="motivation-text">Download app and enjoy the adventure</span>
-            <span class="footer-copy"> design by  Ashish  | &copy; 2026</span>
-        </footer>
     </div>
 
-    <script>
-        // Modal Logic
-        function showDetail(title, desc) {
-            document.getElementById('modalTitle').innerText = title;
-            document.getElementById('modalDesc').innerText = desc;
-            document.getElementById('featureModal').style.display = 'flex';
-        }
-        function closeDetail() {
-            document.getElementById('featureModal').style.display = 'none';
-        }
+    <!-- LOGIN SCREEN -->
+    <div id="login" style="height:100vh; display:flex; justify-content:center; align-items:center;" class="hidden">
+        <div class="card" style="width:90%; max-width:400px; padding:30px; border-top: 4px solid var(--p);">
+            <h2 style="text-align:center; margin-bottom:25px;">Admin Login</h2>
+            <form onsubmit="doLogin(event)">
+                <input id="email" class="inp" placeholder="Email" required>
+                <input id="pass" type="password" class="inp" placeholder="Password" required>
+                <button class="btn btn-p" style="width:100%;">Secure Login</button>
+            </form>
+        </div>
+    </div>
 
-        // Slider
-        const slider = document.getElementById('slider');
-        let idx = 0;
-        setInterval(() => {
-            idx = (idx + 1) % 4;
-            slider.style.transform = `translateX(-${idx * 100}%)`;
-        }, 3000);
+    <!-- DASHBOARD -->
+    <div id="admin" class="hidden">
+        <div class="top-bar">
+            <div style="display:flex; align-items:center; gap:15px;">
+                <i class="fas fa-bars" style="font-size:20px; cursor:pointer; color:var(--text);" onclick="togMenu()"></i>
+                <b style="font-size:18px; color:var(--p);">Admin<span style="color:var(--text)">Panel</span></b>
+            </div>
+            <i class="fas fa-sign-out-alt" style="color:#ef4444; cursor:pointer; font-size:20px;" onclick="auth.signOut()"></i>
+        </div>
+        <div class="overlay" onclick="togMenu()"></div>
+        <div class="sidebar">
+            <div class="menu-item" onclick="nav('dash')"><i class="fas fa-chart-pie"></i> Overview</div>
+            <div class="menu-item" onclick="nav('users')"><i class="fas fa-users"></i> Users</div>
+            <div class="menu-item" onclick="nav('promo')"><i class="fas fa-bullhorn"></i> Promo Center</div>
+            <div class="menu-item" onclick="nav('rank')"><i class="fas fa-trophy"></i> Rankings</div>
+            <div class="menu-item" onclick="nav('cat')"><i class="fas fa-layer-group"></i> Categories</div>
+            <div class="menu-item" onclick="nav('match')"><i class="fas fa-gamepad"></i> Matches</div>
+            <div class="menu-item" onclick="nav('dep')"><i class="fas fa-wallet"></i> Deposits</div>
+            <div class="menu-item" onclick="nav('wd')"><i class="fas fa-money-bill-wave"></i> Withdrawals</div>
+            <div class="menu-item" onclick="nav('ref')"><i class="fas fa-gift"></i> Referrals</div>
+            <div class="menu-item" onclick="nav('set')"><i class="fas fa-cogs"></i> Settings</div>
+        </div>
+        <div class="content" id="cont"></div>
+    </div>
 
-        // --- Dynamic Developer Button Color & Text Switcher ---
-        const devBtn = document.getElementById('dynamicDevBtn');
-        const devBtnText = devBtn.querySelector('span');
-        const labels = ["Contact Developer", "Want your own app?"];
-        let labelIdx = 0;
-        
-        setInterval(() => {
-            labelIdx = (labelIdx + 1) % labels.length;
-            
-            // Start Fade out
-            devBtnText.style.opacity = 0;
-            
-            setTimeout(() => {
-                // Change Text
-                devBtnText.innerText = labels[labelIdx];
+    <!-- Edit User Balance Modal -->
+    <div id="bal-mod" class="modal">
+        <div class="m-head"><span>Update User Balance</span> <i class="fas fa-times" onclick="closeMod('bal-mod')"></i></div>
+        <input type="hidden" id="bu-uid">
+        <h3 id="bu-name" style="margin-bottom:10px;"></h3>
+        <p style="color:gray; margin-bottom:10px;">Current Balance: ₹<span id="bu-curr"></span></p>
+        <label style="color:gray; font-size:12px;">New Balance Amount</label>
+        <input type="number" id="bu-amt" class="inp" placeholder="Enter new balance">
+        <button class="btn btn-p" style="width:100%" onclick="saveBal()">Save Balance</button>
+    </div>
+
+    <!-- Edit Match Modal -->
+    <div id="edit-mod" class="modal">
+        <div class="m-head"><span>Edit Match</span> <i class="fas fa-times" onclick="closeMod('edit-mod')"></i></div>
+        <input type="hidden" id="e-id">
+        <label style="font-size:12px; color:gray;">Match Status</label>
+        <select id="e-st" class="inp"><option value="Upcoming">Upcoming</option><option value="Live">Live</option><option value="Complete">Complete</option></select>
+        <label style="font-size:12px; color:gray;">Room ID</label>
+        <input id="e-rm" class="inp" placeholder="Room ID">
+        <label style="font-size:12px; color:gray;">Room Password</label>
+        <input id="e-ps" class="inp" placeholder="Password">
+        <button class="btn btn-p" style="width:100%; margin-top:20px;" onclick="saveEdit()">Update Match Details</button>
+    </div>
+
+    <!-- Result Management Modal -->
+    <div id="res-mod" class="modal">
+        <div class="m-head"><span>Manage Results</span> <i class="fas fa-times" onclick="closeMod('res-mod')"></i></div>
+        <div id="res-info" style="margin-bottom:15px; color:gray; font-size:13px;"></div>
+        <div style="display:grid; grid-template-columns: 0.5fr 2fr 1fr 1fr; gap: 10px; font-weight:bold; font-size:12px; margin-bottom:10px; padding:0 10px; color:var(--text);">
+            <span>#</span><span>Player (ID)</span><span>Rank</span><span>Prize</span>
+        </div>
+        <div id="res-list"></div>
+        <button class="btn btn-p" style="width:100%; margin-top:20px;" onclick="saveResults()">Publish Results</button>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-auth.js";
+        import { getDatabase, ref, onValue, push, update, remove, get, set, query, orderByChild, equalTo } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-database.js";
+
+        const firebaseConfig = {
+  apiKey: "AIzaSyBTWONxTba6cZRaMtZCO0h7FHbOTKv3XVY",
+  authDomain: "prox-ba0be.firebaseapp.com",
+  databaseURL: "https://prox-ba0be-default-rtdb.firebaseio.com",
+  projectId: "prox-ba0be",
+  storageBucket: "prox-ba0be.firebasestorage.app",
+  messagingSenderId: "135221250611",
+  appId: "1:135221250611:web:82ec840ee076d5989d3146"
+};
+        const auth = getAuth(); const db = getDatabase(); window.auth = auth;
+
+        let d = { cats:{}, mats:{}, deps:{}, wds:{}, users:{}, conf:{}, refs:{}, promos:{}, ranks:{} };
+        let currentMatchId = null;
+
+        async function checkSystem() {
+            try {
+                const s = await get(ref(db, 'adminConfig/adminUID'));
+                const loader = document.getElementById('loader');
                 
-                // Toggle Color Class
-                if(labelIdx === 1) {
-                    devBtn.classList.add('alt-style');
+                if (!s.exists()) {
+                    loader.classList.add('hidden');
+                    document.getElementById('setup-screen').classList.remove('hidden');
+                    document.getElementById('login').classList.add('hidden');
+                    document.getElementById('admin').classList.add('hidden');
                 } else {
-                    devBtn.classList.remove('alt-style');
+                    document.getElementById('setup-screen').classList.add('hidden');
+                    monitorAuth(s.val());
                 }
+            } catch (e) { console.error(e); }
+        }
+
+        function monitorAuth(realAdminUID) {
+            onAuthStateChanged(auth, u => {
+                const loader = document.getElementById('loader');
+                loader.classList.add('hidden');
                 
-                // Fade in
-                devBtnText.style.opacity = 1;
-            }, 300);
-        }, 2500);
-
-        // Reveal Animation
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
-        }, { threshold: 0.1 });
-        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-        // Counting Logic
-        const counterObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const el = entry.target;
-                    const target = +el.getAttribute('data-target');
-                    let current = 0;
-                    const increment = target / 50;
-                    const update = () => {
-                        if (current < target) {
-                            current += increment;
-                            el.innerText = Math.ceil(current);
-                            requestAnimationFrame(update);
-                        } else el.innerText = target;
-                    };
-                    update();
-                    counterObserver.unobserve(el);
+                if (u) {
+                    if(u.uid === realAdminUID) {
+                        document.getElementById('login').classList.add('hidden');
+                        document.getElementById('admin').classList.remove('hidden');
+                        loadData();
+                    } else {
+                        alert('ACCESS DENIED: You are not the authorized Administrator.');
+                        signOut(auth);
+                    }
+                } else {
+                    document.getElementById('login').classList.remove('hidden');
+                    document.getElementById('admin').classList.add('hidden');
                 }
             });
-        }, { threshold: 1 });
-        document.querySelectorAll('.counter').forEach(c => counterObserver.observe(c));
+        }
+
+        window.createAdmin = async (e) => {
+            e.preventDefault();
+            const em = document.getElementById('s-email').value;
+            const ps = document.getElementById('s-pass').value;
+            try {
+                const cred = await createUserWithEmailAndPassword(auth, em, ps);
+                await set(ref(db, 'adminConfig'), { adminUID: cred.user.uid, email: em, setupDate: Date.now() });
+                alert('Admin Created Successfully!');
+                location.reload(); 
+            } catch(e) { alert(e.message); }
+        }
+
+        window.doLogin = async (e) => { 
+            e.preventDefault(); 
+            try {
+                await signInWithEmailAndPassword(auth, document.getElementById('email').value, document.getElementById('pass').value);
+            } catch(e) { alert('Login Failed: ' + e.message); }
+        }
+
+        function loadData() {
+            onValue(ref(db), s => { 
+                const val = s.val() || {};
+                d.cats = val.categories || {};
+                d.mats = val.tournaments || {};
+                d.deps = val.depositRequests || {};
+                d.wds = val.withdrawalRequests || {};
+                d.users = val.users || {};
+                d.conf = val.appConfig || {};
+                d.refs = val.referralRequests || {};
+                d.promos = val.promos || {};
+                d.ranks = val.custom_leaderboard || {};
+                if(!document.getElementById('cont').innerHTML) nav('dash');
+                else refUI();
+            });
+        }
+
+        let cur = 'dash';
+        window.togMenu = () => { document.querySelector('.sidebar').classList.toggle('show'); document.querySelector('.overlay').classList.toggle('show'); }
+        window.nav = (p) => { cur = p; document.querySelector('.sidebar').classList.remove('show'); document.querySelector('.overlay').classList.remove('show'); refUI(); }
+        window.closeMod = (id) => document.getElementById(id).classList.remove('show');
+
+        function refUI() {
+            const c = document.getElementById('cont');
+            
+            // --- DASHBOARD ---
+            if(cur === 'dash') {
+                const penD = Object.values(d.deps).filter(x => x.status === 'Pending').length;
+                const penW = Object.values(d.wds).filter(x => x.status === 'Pending').length;
+                const penR = Object.values(d.refs).filter(x => x.status === 'Pending').length;
+                c.innerHTML = `
+                    <div class="dash-grid">
+                        <div class="dash-card"><h2>${Object.keys(d.users).length}</h2><div>Users</div></div>
+                        <div class="dash-card"><h2>${Object.keys(d.mats).length}</h2><div>Matches</div></div>
+                        <div class="dash-card" style="border-bottom:4px solid #10b981"><h2>${penD}</h2><div style="color:#10b981">Dep Pending</div></div>
+                        <div class="dash-card" style="border-bottom:4px solid #ef4444"><h2>${penW}</h2><div style="color:#ef4444">W/D Pending</div></div>
+                        <div class="dash-card" style="border-bottom:4px solid var(--p)"><h2>${penR}</h2><div style="color:var(--p)">Ref Pending</div></div>
+                    </div>`;
+            }
+            // --- USERS ---
+            if(cur === 'users') {
+                let h = '<div class="card"><h4>All Users</h4><div style="font-size:12px;color:gray;">Click user to edit balance</div></div>';
+                Object.entries(d.users).forEach(([uid, u]) => {
+                    h += `<div class="list-item" onclick="editUser('${uid}')" style="cursor:pointer; display:flex; justify-content:space-between; align-items:center;">
+                        <div>
+                            <div style="font-weight:700;">${u.displayName}</div>
+                            <div style="font-size:12px;color:gray;">${u.email}</div>
+                        </div>
+                        <div style="font-weight:700; color:#10b981">₹${u.balance}</div>
+                    </div>`;
+                });
+                c.innerHTML = h;
+            }
+            // --- PROMO CENTER ---
+            if(cur === 'promo') {
+                const ann = d.promos.announcement || '';
+                let banH = '';
+                if(d.promos.banners) Object.entries(d.promos.banners).forEach(([k,v]) => {
+                    banH += `<div class="list-item" style="display:flex;align-items:center;gap:10px;">
+                        <img src="${v.url}" style="height:40px;border-radius:4px;"> 
+                        <span style="font-size:12px;flex:1;">${v.link||'No Link'}</span>
+                        <button class="btn btn-d" onclick="del('promos/banners/${k}')">X</button>
+                    </div>`
+                });
+                let newsH = '';
+                if(d.promos.news) Object.entries(d.promos.news).forEach(([k,v]) => {
+                    newsH += `<div class="list-item">
+                        <div style="display:flex;justify-content:space-between;"><b>${v.title}</b> <button class="btn btn-d" onclick="del('promos/news/${k}')">X</button></div>
+                        <p style="font-size:12px;color:gray;">${v.body}</p>
+                    </div>`;
+                });
+                c.innerHTML = `
+                    <div class="card">
+                        <h4>Scrolling Announcement</h4>
+                        <input id="p-ann" class="inp" value="${ann}" placeholder="Enter text...">
+                        <button class="btn btn-p" onclick="saveAnn()">Update Text</button>
+                    </div>
+                    <div class="card">
+                        <h4>Promo Banners</h4>
+                        <input id="p-b-url" class="inp" placeholder="Image URL">
+                        <input id="p-b-link" class="inp" placeholder="Link (Optional)">
+                        <button class="btn btn-p" onclick="addPromoBan()">Add Banner</button>
+                        <div style="margin-top:10px;">${banH}</div>
+                    </div>
+                    <div class="card">
+                        <h4>News Section</h4>
+                        <input id="n-t" class="inp" placeholder="Title">
+                        <textarea id="n-b" class="inp" placeholder="Body"></textarea>
+                        <button class="btn btn-p" onclick="addNews()">Post News</button>
+                        <div style="margin-top:10px;">${newsH}</div>
+                    </div>`;
+            }
+            // --- RANKINGS ---
+            if(cur === 'rank') {
+                let list = '';
+                Object.entries(d.ranks).forEach(([k, v]) => {
+                    list += `<div class="list-item" style="display:flex;justify-content:space-between;align-items:center;">
+                        <div><b style="color:var(--p)">#${v.rank}</b> ${v.displayName} <br><small>${v.email}</small></div>
+                        <div><b style="color:#10b981">₹${v.winAmount}</b> <button class="btn btn-d" style="margin-left:10px;" onclick="del('custom_leaderboard/${k}')">X</button></div>
+                    </div>`;
+                });
+                c.innerHTML = `
+                    <div class="card">
+                        <h4>Add Manual Rank</h4>
+                        <input id="r-email" class="inp" placeholder="User Email">
+                        <div style="display:flex; gap:10px;">
+                            <input id="r-rank" type="number" class="inp" placeholder="Rank">
+                            <input id="r-win" type="number" class="inp" placeholder="Win Amount (₹)">
+                        </div>
+                        <button class="btn btn-p" onclick="setRank()">Set Rank</button>
+                    </div>
+                    <div>${list}</div>`;
+            }
+            // --- CATEGORIES ---
+            if(cur === 'cat') {
+                let h = `<div class="card"><h4>Add Game Category</h4><input id="c-n" class="inp" placeholder="Game Name"><input id="c-i" class="inp" placeholder="Image URL"><button class="btn btn-p" onclick="addC()">Add Game</button></div>`;
+                Object.entries(d.cats).forEach(([k,v]) => { h += `<div class="list-item" style="display:flex;align-items:center;gap:15px;"><img src="${v.image}" style="width:50px;height:50px;border-radius:8px;object-fit:cover;"><b>${v.name}</b><button class="btn btn-d" style="margin-left:auto" onclick="del('categories/${k}')"><i class="fas fa-trash"></i></button></div>`; });
+                c.innerHTML = h;
+            }
+            // --- MATCHES ---
+            if(cur === 'match') {
+                let op = Object.entries(d.cats).map(([k,v]) => `<option value="${k}">${v.name}</option>`).join('');
+                let h = `<div class="card">
+                    <h4>Create New Match</h4>
+                    <select id="m-c" class="inp">${op}</select>
+                    <input id="m-t" class="inp" placeholder="Match Title">
+                    <input id="m-b" class="inp" placeholder="Match Banner URL (Required)">
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                        <input id="m-f" class="inp" placeholder="Fee" type="number">
+                        <input id="m-p" class="inp" placeholder="Prize" type="number">
+                    </div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                        <input id="m-k" class="inp" placeholder="Per Kill" type="number">
+                        <input id="m-s" class="inp" placeholder="Slots" type="number">
+                    </div>
+                    <input id="m-map" class="inp" placeholder="Map Name">
+                    <textarea id="m-rule" class="inp" placeholder="Specific Rules (Optional)"></textarea>
+                    <input id="m-d" type="datetime-local" class="inp">
+                    <button class="btn btn-p" style="width:100%" onclick="addM()">Create Match</button>
+                </div>`;
+                Object.entries(d.mats).reverse().forEach(([k,v]) => {
+                    const joined = v.joinedPlayers ? Object.keys(v.joinedPlayers).length : 0;
+                    h += `<div class="list-item">
+                            <div class="li-head">
+                                <div><b>${v.title}</b> <span style="font-size:12px; color:gray;">(${new Date(v.dateTime).toLocaleDateString()})</span></div>
+                                <span style="font-size:11px;background:${v.status==='Live'?'#ef4444':'#e5e7eb'}; color:${v.status==='Live'?'white':'black'}; padding:4px 8px;border-radius:4px;">${v.status}</span>
+                            </div>
+                            <div style="font-size:12px;color:gray;margin-bottom:10px;">${joined}/${v.totalSlots} Joined | ID: ${v.roomId||'-'} | Pass: ${v.password||'-'}</div>
+                            <div style="display:flex;gap:10px;">
+                                <button class="btn btn-o" onclick="edMat('${k}')">Edit</button>
+                                <button class="btn btn-s" onclick="manageRes('${k}')">Results</button>
+                                <button class="btn btn-d" onclick="del('tournaments/${k}')">Del</button>
+                            </div>
+                        </div>`;
+                });
+                c.innerHTML = h;
+            }
+            // --- DEPOSITS ---
+            if(cur === 'dep') {
+                let h = '';
+                Object.entries(d.deps).reverse().forEach(([k,v]) => {
+                    if(v.status !== 'Pending') return;
+                    h += `<div class="list-item">
+                        <div class="li-head"><b>${v.displayName}</b><span style="color:#10b981">₹${v.amount}</span></div>
+                        <div style="font-size:12px;">UTR: ${v.utr}</div>
+                        <a href="${v.screenshot}" target="_blank" style="font-size:12px;color:#3b82f6;text-decoration:underline;display:block;margin:5px 0;">View Screenshot</a>
+                        <div style="display:flex;gap:10px;margin-top:10px;">
+                            <button class="btn btn-s" style="flex:1" onclick="appD('${k}','${v.userId}',${v.amount})">Approve</button>
+                            <button class="btn btn-d" style="flex:1" onclick="rejD('${k}')">Reject</button>
+                        </div>
+                    </div>`;
+                });
+                c.innerHTML = h || '<div style="text-align:center;padding:20px;color:gray;">No pending deposits.</div>';
+            }
+            // --- WITHDRAWALS ---
+            if(cur === 'wd') {
+                let h = '';
+                Object.entries(d.wds).reverse().forEach(([k,v]) => {
+                    if(v.status !== 'Pending') return;
+                    h += `<div class="list-item">
+                        <div class="li-head"><b>${v.displayName}</b><span style="color:#ef4444">-₹${v.amount}</span></div>
+                        <div style="font-size:12px;">UPI: ${v.details.upiId}</div>
+                        <div style="display:flex;gap:10px;margin-top:10px;">
+                            <button class="btn btn-s" style="flex:1" onclick="appW('${k}')">Paid</button>
+                            <button class="btn btn-d" style="flex:1" onclick="rejW('${k}','${v.userId}',${v.amount})">Reject</button>
+                        </div>
+                    </div>`;
+                });
+                c.innerHTML = h || '<div style="text-align:center;padding:20px;color:gray;">No pending withdrawals.</div>';
+            }
+            // --- REFERRALS ---
+            if(cur === 'ref') {
+                let h = '<div class="card" style="border-left:5px solid var(--p);"><h4>Referral Approval Center</h4><p style="color:gray;font-size:12px;">Verify and approve bonus for successful invites.</p></div>';
+                Object.entries(d.refs).reverse().forEach(([k,v]) => {
+                    if(v.status !== 'Pending') return;
+                    h += `<div class="list-item">
+                        <div class="li-head">
+                            <b style="color:var(--text);"><i class="fas fa-user-plus" style="margin-right:5px;color:var(--p)"></i> ...${v.referrerUid.slice(-4)}</b>
+                            <span style="background:#fef3c7; color:#d97706; padding:4px 10px; border-radius:20px; font-size:12px; font-weight:bold;">₹${v.amount} Bonus</span>
+                        </div>
+                        <div style="font-size:13px; color:var(--text-light); margin-bottom:15px; padding-bottom:10px; border-bottom:1px dashed var(--border);">
+                            New User Joined: <span style="color:var(--text); font-weight:600;">${v.newUserName}</span>
+                        </div>
+                        <div style="display:flex;gap:10px;">
+                            <button class="btn btn-s" style="flex:1" onclick="appRef('${k}', '${v.referrerUid}', ${v.amount})"><i class="fas fa-check"></i> Approve</button>
+                            <button class="btn btn-d" style="flex:1" onclick="rejRef('${k}')"><i class="fas fa-times"></i> Reject</button>
+                        </div>
+                    </div>`;
+                });
+                c.innerHTML = h || '<div style="text-align:center;padding:20px;color:gray;">No pending referrals.</div>';
+            }
+            // --- SETTINGS ---
+            if(cur === 'set') {
+                let bl = '';
+                if(d.conf.banners) Object.entries(d.conf.banners).forEach(([k,v]) => { bl += `<div style="position:relative;display:inline-block;margin:5px;"><img src="${v}" style="height:60px;border-radius:5px;"><button style="position:absolute;top:0;right:0;background:red;border:none;color:white;cursor:pointer;width:20px;height:20px;" onclick="del('appConfig/banners/${k}')">x</button></div>`; });
+                c.innerHTML = `
+                <div class="card">
+                    <h4>Admin UPI</h4>
+                    <input id="s-u" class="inp" value="${d.conf.upiId||''}" placeholder="UPI ID">
+                    
+                    <h4>Social Links</h4>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:15px;">
+                        <input id="s-wa" class="inp" value="${d.conf.whatsapp||''}" placeholder="WhatsApp URL (https://wa.me/...)">
+                        <input id="s-tg" class="inp" value="${d.conf.telegram||''}" placeholder="Telegram URL (https://t.me/...)">
+                    </div>
+
+                    <h4>Bonuses (₹)</h4>
+                    <div style="display:flex; gap:10px;">
+                        <input id="s-rb" type="number" class="inp" placeholder="Referral Bonus" value="${d.conf.referralBonus||0}">
+                        <input id="s-sb" type="number" class="inp" placeholder="Signup Bonus" value="${d.conf.signupBonus||0}">
+                    </div>
+                    <button class="btn btn-p" onclick="updSet()">Save Settings</button>
+                </div>
+                <div class="card">
+                    <h4>Home Page Banners</h4>
+                    <input id="b-u" class="inp" placeholder="Image URL">
+                    <button class="btn btn-p" onclick="addBan()">Add Banner</button>
+                    <div style="margin-top:15px; overflow-x:auto; white-space:nowrap;">${bl}</div>
+                </div>`;
+            }
+        }
+
+        // --- GLOBAL ACTIONS ---
+        window.del = (p) => { if(confirm('Delete?')) remove(ref(db, p)); }
+
+        // --- RANKING LOGIC ---
+        window.setRank = () => {
+            const em = document.getElementById('r-email').value;
+            const rank = document.getElementById('r-rank').value;
+            const win = document.getElementById('r-win').value;
+            // Search manually to avoid index issues
+            let foundUid = null;
+            let foundName = '';
+            Object.entries(d.users).forEach(([uid, u]) => {
+                if(u.email === em) { foundUid = uid; foundName = u.displayName; }
+            });
+            if(foundUid) {
+                update(ref(db, `custom_leaderboard/${foundUid}`), { displayName:foundName, email:em, rank:Number(rank), winAmount:Number(win) });
+                alert('Rank Set');
+                nav('rank');
+            } else {
+                alert('Email not found! Check spelling (Exact Match Required)');
+            }
+        }
+
+        // --- PROMO LOGIC ---
+        window.saveAnn = () => update(ref(db, 'promos'), { announcement: document.getElementById('p-ann').value });
+        window.addPromoBan = () => push(ref(db, 'promos/banners'), { url: document.getElementById('p-b-url').value, link: document.getElementById('p-b-link').value });
+        window.addNews = () => push(ref(db, 'promos/news'), { title: document.getElementById('n-t').value, body: document.getElementById('n-b').value, timestamp: Date.now() });
+
+        // --- CATEGORY ---
+        window.addC = () => push(ref(db, 'categories'), { name:document.getElementById('c-n').value, image:document.getElementById('c-i').value });
+
+        // --- MATCHES ---
+        window.addM = () => {
+            const dt = document.getElementById('m-d').value;
+            if(!dt) return alert('Date Required');
+            push(ref(db, 'tournaments'), {
+                category: document.getElementById('m-c').value, 
+                title: document.getElementById('m-t').value,
+                entryFee: Number(document.getElementById('m-f').value), 
+                prizePool: Number(document.getElementById('m-p').value),
+                perKill: Number(document.getElementById('m-k').value), 
+                totalSlots: Number(document.getElementById('m-s').value),
+                map: document.getElementById('m-map').value,
+                matchBanner: document.getElementById('m-b').value,
+                rules: document.getElementById('m-rule').value,
+                dateTime: new Date(dt).getTime(), 
+                status: 'Upcoming'
+            });
+            nav('match');
+        };
+
+        window.edMat = (id) => {
+            const t = d.mats[id];
+            document.getElementById('e-id').value = id;
+            document.getElementById('e-st').value = t.status;
+            document.getElementById('e-rm').value = t.roomId || '';
+            document.getElementById('e-ps').value = t.password || '';
+            document.getElementById('edit-mod').classList.add('show');
+        }
+        window.saveEdit = () => {
+            const id = document.getElementById('e-id').value;
+            update(ref(db, `tournaments/${id}`), { status:document.getElementById('e-st').value, roomId:document.getElementById('e-rm').value, password:document.getElementById('e-ps').value });
+            document.getElementById('edit-mod').classList.remove('show');
+        }
+
+        window.manageRes = (id) => {
+            currentMatchId = id;
+            const t = d.mats[id];
+            document.getElementById('res-info').innerText = `${t.title} - ${t.map}`;
+            const l = document.getElementById('res-list');
+            l.innerHTML = '';
+            if(!t.joinedPlayers) { l.innerHTML = '<p style="text-align:center;">No players joined.</p>'; }
+            else {
+                let i = 1;
+                Object.values(t.joinedPlayers).forEach(p => {
+                    l.innerHTML += `
+                        <div class="res-row" data-uid="${p.uid}" data-name="${p.displayName}" data-pid="${p.playerUid}">
+                            <span>${i++}</span>
+                            <div style="font-size:11px; overflow:hidden;"><div>${p.displayName}</div><div style="color:#6366f1;">${p.playerUid || 'No UID'}</div></div>
+                            <input type="number" class="res-rank inp" placeholder="Rank">
+                            <input type="number" class="res-prize inp" placeholder="₹">
+                        </div>`;
+                });
+            }
+            document.getElementById('res-mod').classList.add('show');
+        }
+
+        window.saveResults = async () => {
+            if(!confirm('Publish Results?')) return;
+            const rows = document.querySelectorAll('.res-row');
+            const updates = {};
+            const timestamp = Date.now();
+            for (const row of rows) {
+                const uid = row.getAttribute('data-uid');
+                const name = row.getAttribute('data-name');
+                const pid = row.getAttribute('data-pid');
+                const rank = row.querySelector('.res-rank').value;
+                const prize = Number(row.querySelector('.res-prize').value);
+                if(rank && prize >= 0) {
+                    updates[`winners/${currentMatchId}/${uid}`] = { rank: Number(rank), prize: prize, displayName: name, playerUid: pid, uid: uid };
+                    const userSnap = await get(ref(db, `users/${uid}`));
+                    const uData = userSnap.val() || {};
+                    updates[`users/${uid}/balance`] = (uData.balance || 0) + prize;
+                    updates[`users/${uid}/winnings`] = (uData.winnings || 0) + prize;
+                    if(prize > 0) updates[`transactions/${uid}/${push(ref(db)).key}`] = { type: 'Winnings', amount: prize, matchId: currentMatchId, timestamp: timestamp };
+                }
+            }
+            updates[`tournaments/${currentMatchId}/status`] = 'Complete';
+            await update(ref(db), updates);
+            document.getElementById('res-mod').classList.remove('show');
+            alert('Results Published!');
+        }
+
+        // --- TRANSACTIONS & USERS ---
+        window.appD = async (id, uid, amt) => {
+            const s = await get(ref(db, `users/${uid}/balance`));
+            const bal = s.val() || 0;
+            update(ref(db), { [`users/${uid}/balance`]: bal + amt, [`depositRequests/${id}/status`]: 'Approved', [`transactions/${uid}/${push(ref(db)).key}`]: { type:'Deposit', amount:amt, timestamp:Date.now() }});
+        }
+        window.rejD = (id) => update(ref(db, `depositRequests/${id}`), { status: 'Rejected' });
+        
+        window.appW = (id) => update(ref(db, `withdrawalRequests/${id}`), { status: 'Approved' });
+        window.rejW = async (id, uid, amt) => {
+             const s = await get(ref(db, `users/${uid}/balance`));
+             update(ref(db), { [`users/${uid}/balance`]: (s.val()||0) + amt, [`withdrawalRequests/${id}/status`]: 'Rejected' });
+        }
+        
+        window.appRef = async (reqId, referrerUid, amt) => {
+            const s = await get(ref(db, `users/${referrerUid}`));
+            const uData = s.val() || {};
+            const updates = {};
+            updates[`referralRequests/${reqId}/status`] = 'Approved';
+            updates[`users/${referrerUid}/balance`] = (uData.balance || 0) + amt;
+            updates[`users/${referrerUid}/referralEarnings`] = (uData.referralEarnings || 0) + amt;
+            updates[`users/${referrerUid}/totalReferrals`] = (uData.totalReferrals || 0) + 1;
+            updates[`transactions/${referrerUid}/${push(ref(db)).key}`] = { type:'Referral Bonus', amount:amt, timestamp:Date.now() };
+            await update(ref(db), updates);
+        }
+        window.rejRef = (id) => update(ref(db, `referralRequests/${id}`), { status: 'Rejected' });
+
+        window.editUser = (uid) => {
+            const u = d.users[uid];
+            document.getElementById('bu-uid').value = uid;
+            document.getElementById('bu-name').innerText = u.displayName;
+            document.getElementById('bu-curr').innerText = u.balance;
+            document.getElementById('bu-amt').value = '';
+            document.getElementById('bal-mod').classList.add('show');
+        }
+        window.saveBal = () => {
+            const uid = document.getElementById('bu-uid').value;
+            const amt = Number(document.getElementById('bu-amt').value);
+            if(isNaN(amt)) return alert('Invalid Amount');
+            update(ref(db, `users/${uid}`), { balance: amt });
+            document.getElementById('bal-mod').classList.remove('show');
+        }
+
+        window.updSet = () => update(ref(db, 'appConfig'), { 
+            upiId: document.getElementById('s-u').value, 
+            whatsapp: document.getElementById('s-wa').value,
+            telegram: document.getElementById('s-tg').value,
+            referralBonus: document.getElementById('s-rb').value,
+            signupBonus: document.getElementById('s-sb').value
+        });
+        window.addBan = () => push(ref(db, 'appConfig/banners'), document.getElementById('b-u').value);
+
+        checkSystem();
     </script>
 </body>
-  </html>
+</html>
